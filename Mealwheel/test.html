@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+</head>
+<body>
+    <button id="test-btn">Test Button</button>
+    
+    <script>
+        console.log('Script loading...');
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded');
+            
+            const btn = document.getElementById('test-btn');
+            console.log('Button found:', btn);
+            
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    alert('Button works!');
+                });
+                console.log('Event listener added');
+            }
+        });
+        
+        // Test if our main script has syntax errors
+        try {
+            fetch('script.js')
+                .then(response => response.text())
+                .then(text => {
+                    console.log('Script.js loaded, length:', text.length);
+                    // Try to evaluate it
+                    eval(text);
+                    console.log('Script.js syntax is OK');
+                })
+                .catch(error => {
+                    console.error('Error loading script.js:', error);
+                });
+        } catch (error) {
+            console.error('Error testing script.js:', error);
+        }
+    </script>
+</body>
+</html> 

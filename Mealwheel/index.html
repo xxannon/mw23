@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Trick - What's for Dinner?</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="home-content">
+                <h1 class="home-title">Stuck on<br>What to Cook?</h1>
+                <div class="wheel-preview">
+                    <div class="spinning-wheel"></div>
+                </div>
+                <button id="get-started" class="get-started-btn">Get Started</button>
+            </div>
+        </div>
+
+        <!-- Dietary Restrictions Page -->
+        <div id="dietary-page" class="page">
+            <header>
+                <h2>Dietary Restrictions?</h2>
+                <p>Select any that apply to filter your meal options</p>
+                <p class="multi-select-hint">💡 You can select multiple options!</p>
+            </header>
+            
+            <div class="dietary-grid">
+                <div class="dietary-btn primary" data-restriction="none">
+                    <span class="icon">🍽️</span>
+                    <div class="label">No Restrictions</div>
+                    <div class="sublabel">I'll eat anything!</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="healthy">
+                    <span class="icon">🥗</span>
+                    <div class="label">Healthy</div>
+                    <div class="sublabel">Nutritious & balanced meals</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="high-protein">
+                    <span class="icon">💪</span>
+                    <div class="label">High Protein</div>
+                    <div class="sublabel">Protein-rich options</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="low-carb">
+                    <span class="icon">🥩</span>
+                    <div class="label">Low-Carb / Keto</div>
+                    <div class="sublabel">Minimal carbs, high fat</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="vegetarian">
+                    <span class="icon">🌱</span>
+                    <div class="label">Vegetarian</div>
+                    <div class="sublabel">No meat, but dairy & eggs OK</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="vegan">
+                    <span class="icon">🌿</span>
+                    <div class="label">Vegan</div>
+                    <div class="sublabel">No animal products</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="kosher">
+                    <span class="icon">✡️</span>
+                    <div class="label">Kosher</div>
+                    <div class="sublabel">Following kosher guidelines</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="gluten-free">
+                    <span class="icon">🌾</span>
+                    <div class="label">Gluten Free</div>
+                    <div class="sublabel">No wheat, barley, or rye</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="halal">
+                    <span class="icon">☪️</span>
+                    <div class="label">Halal</div>
+                    <div class="sublabel">Following halal guidelines</div>
+                </div>
+                
+                <div class="dietary-btn" data-restriction="dairy-free">
+                    <span class="icon">🥛</span>
+                    <div class="label">Dairy Free</div>
+                    <div class="sublabel">No milk or dairy products</div>
+                </div>
+            </div>
+            
+            <div class="dietary-actions">
+                <button class="back-btn">← Back</button>
+                <button id="clear-selections" class="clear-btn">Clear All</button>
+                <button id="continue-to-menu" class="continue-btn">Continue</button>
+            </div>
+        </div>
+
+        <!-- Main Menu Page -->
+        <div id="main-menu" class="page">
+            <header>
+                <h1>🍽️ Tasty Trick</h1>
+                <p>Now what are we cooking?</p>
+            </header>
+            
+            <div class="category-grid">
+                <button class="category-btn" data-category="entrees">
+                    <span class="emoji">🍲</span>
+                    <span class="label">Entrees</span>
+                </button>
+                <button class="category-btn" data-category="appetizers">
+                    <span class="emoji">🥗</span>
+                    <span class="label">Appetizers</span>
+                </button>
+                <button class="category-btn" data-category="sides">
+                    <span class="emoji">🍞</span>
+                    <span class="label">Sides</span>
+                </button>
+                <button class="category-btn" data-category="desserts">
+                    <span class="emoji">🍰</span>
+                    <span class="label">Desserts</span>
+                </button>
+            </div>
+            
+            <div class="category-actions">
+                <button class="back-btn">← Back to Dietary</button>
+            </div>
+        </div>
+
+        <!-- Card Picker Page -->
+        <div id="wheel-page" class="page">
+            <header>
+                <button class="back-btn">← Back</button>
+                <h2 id="wheel-title">PICK A CARD!</h2>
+            </header>
+            
+            <div class="card-container">
+                <div id="card-deck" class="card-deck"></div>
+                <button id="spin-btn" class="shuffle-button">PICK A CARD!</button>
+            </div>
+            
+            <div class="card-instructions">
+                <p>Click PICK A CARD to magically select your meal!</p>
+            </div>
+        </div>
+
+        <!-- Result Page -->
+        <div id="result-page" class="page">
+            <header>
+                <button class="back-btn">← Back to Categories</button>
+                <h2>Your Meal Decision</h2>
+            </header>
+            
+            <div class="result-container">
+                <div class="dish-card">
+                    <h3 id="dish-name"></h3>
+                    <div class="dish-image">
+                        <span id="dish-emoji"></span>
+                    </div>
+                    
+                    <div class="recipe-info">
+                        <div class="recipe-meta">
+                            <span class="prep-time">⏱️ <span id="prep-time"></span></span>
+                            <span class="cook-time">🍳 <span id="cook-time"></span></span>
+                            <span class="difficulty">📊 <span id="difficulty"></span></span>
+                            <span class="servings">👥 <span id="servings"></span></span>
+                        </div>
+                        
+                        <div class="ingredients-section">
+                            <h4>🛒 Ingredients</h4>
+                            <ul id="ingredients-list"></ul>
+                        </div>
+                        
+                        <div class="instructions-section">
+                            <h4>👩‍🍳 Instructions</h4>
+                            <ol id="instructions-list"></ol>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-actions">
+                        <button id="google-search" class="recipe-btn secondary" target="_blank">
+                            🔍 More Recipes Online
+                        </button>
+                    </div>
+                </div>
+                <button id="spin-again" class="spin-again-btn">
+                    🍽️ Pick Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
